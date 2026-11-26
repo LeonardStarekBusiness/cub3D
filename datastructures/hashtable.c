@@ -6,7 +6,7 @@
 /*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 14:04:32 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/30 14:04:35 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/11/03 18:32:39 by lstarek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -52,7 +52,7 @@ void	delete_hashtable(t_hashtable *table)
 
 unsigned long	hash(unsigned long key, unsigned long m)
 {
-	return key % m;
+	return (key % m);
 }
 
 bool	hash_insert(t_hashtable *table, unsigned long key, void *value)
@@ -77,7 +77,7 @@ void	*hash_get(t_hashtable *table, unsigned long key)
 	while (lst)
 	{
 		if (lst->key == key)
-			return lst->value;
+			return (lst->value);
 		lst = lst->next;
 	}
 	return (NULL);

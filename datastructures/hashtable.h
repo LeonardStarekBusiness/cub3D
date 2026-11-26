@@ -6,21 +6,21 @@
 /*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 13:58:30 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/30 14:04:28 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/11/03 18:32:17 by lstarek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include <stdbool.h>
 #include <stdlib.h>
 
-typedef struct	s_list
+typedef struct s_list
 {
 	unsigned long	key;
 	void			*value;
 	struct s_list	*next;
 }				t_list;
 
-typedef struct	s_hashtable
+typedef struct s_hashtable
 {
 	unsigned long	size;
 	t_list			**lists;

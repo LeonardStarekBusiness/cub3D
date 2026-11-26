@@ -6,13 +6,13 @@
 /*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 14:11:28 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/30 14:11:29 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/11/03 18:28:56 by lstarek          ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "hashtable.h"
 
-t_list *ft_lstnew(unsigned long key, void *value)
+t_list	*ft_lstnew(unsigned long key, void *value)
 {
 	t_list	*new;
 
