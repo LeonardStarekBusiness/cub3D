@@ -19,6 +19,6 @@ t_complex	c_rotate(t_complex z, float deg)
 	float	rad;
 
 	rad = deg * DEGTORAD;
-	return (c_multiply(z, 
-		(t_complex){ft_cos(rad), ft_sin(rad)}));
+	return (c_multiply(z,
+			(t_complex){ft_cos(rad), ft_sin(rad)}));
 }

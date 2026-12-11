@@ -36,7 +36,7 @@ double	ft_sin(double x)
 
 // Limits range, attempts to precompute fixed values,
 // then approximates taylor series.
-double ft_cos(double x)
+double	ft_cos(double x)
 {
 	while (x > PI)
 		x -= TWOPI;

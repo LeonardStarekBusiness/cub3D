@@ -14,6 +14,7 @@
 # define STACK_H
 # include <stdbool.h>
 # include "../libft/libft.h"
+# define NPOS 65535
 
 typedef struct s_stack
 {

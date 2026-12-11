@@ -16,7 +16,7 @@ bool	push(t_stack *stack, int val)
 {
 	int		*tmp;
 
-	if (stack->size < 0)
+	if (stack->size == NPOS)
 		return (false);
 	if (stack->size == stack->max_size)
 	{
@@ -35,7 +35,7 @@ bool	push(t_stack *stack, int val)
 
 int	pop(t_stack *stack)
 {
-	if (stack->size < 0)
+	if (stack->size == NPOS)
 		return (-1);
 	stack->size--;
 	return (stack->content[stack->size]);
@@ -60,6 +60,6 @@ void	del(t_stack *stack)
 {
 	free(stack->content);
 	stack->content = NULL;
-	stack->size = -1;
-	stack->max_size = -1;
+	stack->size = NPOS;
+	stack->max_size = NPOS;
 }

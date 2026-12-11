@@ -43,3 +43,18 @@ t_complex	c_power(t_complex num, int exp)
 	return (num);
 }
 
+t_complex	c_abs(t_complex num)
+{
+	if (num.real < 0)
+		num.real = -num.real;
+	if (num.i < 0)
+		num.i = -num.i;
+	return (num);
+}
+
+t_complex	c_add(t_complex num1, t_complex num2)
+{
+	num1.real += num2.real;
+	num1.i += num2.i;
+	return (num1);
+}

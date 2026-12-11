@@ -12,8 +12,8 @@
 
 #ifndef COMPLEX_MATH_H
 # define COMPLEX_MATH_H
-# include <stdio.h>
 # include <stdbool.h>
+# include <stdio.h>
 # define PI 3.14159265358979323846
 # define HALFPI 1.57079632679
 # define TWOPI 6.28318530718
@@ -22,34 +22,35 @@
 # define DEGTORAD 0.01745329251
 # define FASTMATH 1
 
-
 // The vector can be interpreted as a vector or complex number
 // depending on the operation.
 // This is why a union is used.
 // invoke u_vec2.vector for vector math operations
 // and u_vec2.complex for complex math operations.
-typedef struct	s_complex
+typedef struct s_complex
 {
 	double		real;
 	double		i;
 }				t_complex;
 
-typedef struct	s_vector
+typedef struct s_vector
 {
 	double		x;
 	double		y;
 }				t_vector;
 
-typedef union
+typedef union u_vec2
 {
 	t_complex	complex;
 	t_vector	vector;
-}				u_vec2;
+}				t_vec2;
 
 // COMPLEX NUMBER BASIC OPERATIONS
 t_complex	c_square(t_complex num);
 t_complex	c_multiply(t_complex num1, t_complex num2);
 t_complex	c_power(t_complex num, int exp);
+t_complex	c_abs(t_complex num);
+t_complex	c_add(t_complex num1, t_complex num2);
 
 // VECTOR MATH
 t_vector	vec_add(t_vector num1, t_vector num2);

@@ -1,11 +1,11 @@
 NAME = cub3D
-LIBNAME = libft/libft.a datastructures/datastructures.a math/complex_math.a arena/arena.a
+LIBNAME = libft/libft.a arena/arena.a datastructures/datastructures.a math/complex_math.a graphics/graphics.a
 
-CFLAGGEN = -Wall -Wextra -Werror -g
+CFLAGGEN = -Wall -Wextra -Werror -g 
 
 CC = cc
 
-QUELLE_DATEIEN = main.c
+QUELLE_DATEIEN = tester.c
 
 OBJEKT_DATEIEN = $(QUELLE_DATEIEN:.c=.o)
 
@@ -19,9 +19,10 @@ libs:
 	cd math && make
 	cd datastructures && make
 	cd arena && make
+	cd graphics && make
 
 $(NAME): $(OBJEKT_DATEIEN) libs
-	$(CC) $(CFLAGGEN) $(OBJEKT_DATEIEN) $(LIBNAME) -o $(NAME)
+	$(CC) $(CFLAGGEN) $(OBJEKT_DATEIEN) $(LIBNAME) -lmlx -lXext -lX11 -o $(NAME)
 
 clean: 
 	rm -f $(OBJEKT_DATEIEN)
@@ -30,6 +31,7 @@ clean:
 	cd math && make clean
 	cd datastructures && make clean
 	cd arena && make clean
+	cd graphics && make clean
 
 fclean: clean 
 	rm -f $(NAME)

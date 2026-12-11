@@ -2,11 +2,12 @@
 
 int main()
 {
+	/*
 	//ARENA
 	arena_init();
-/*
+
 	//MATH
-	u_vec2 vector = {{1,0}};
+	t_vec2 vector = {{1,0}};
 	vector.complex = c_rotate(vector.complex, 45);
 	print_complex(vector.complex);
 	vector.vector = vec_add(vector.vector, vector.vector);
@@ -34,7 +35,6 @@ int main()
 	printf("22: %s\n", (char *)hash_get(tisch, 22));
 	delete_hashtable(tisch);
 
-*/
 	//MORE ARENA
 	char *str = arena_malloc(INIT_SIZE - 50);
 	char *str2 = arena_malloc(50);
@@ -54,6 +54,22 @@ int main()
 		printf("ptr: %zu\n", (size_t)baal);
 		if (i%2)
 			arena_free(baal);
-	}
+	} */
+	t_window win;
+	t_player player;
+	char **map = malloc(sizeof(char *) * 9);
+	map[0] = ft_strdup("11110001");
+	map[1] = ft_strdup("10000001");
+	map[2] = ft_strdup("10010001");
+	map[3] = ft_strdup("10000001");
+	map[4] = ft_strdup("10000101");
+	map[5] = ft_strdup("10000011");
+	map[6] = ft_strdup("10000001");
+	map[7] = ft_strdup("11111111");
+	map[8] = NULL;
+
+	init_player(&player);
+	win.map = map;
+	make_window(&win, &player);
 	arena_destroy();
 }

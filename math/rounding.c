@@ -42,7 +42,7 @@ double	ft_floor(double num)
 
 	if (num >= (double)LLONG_MAX || num <= (double)LLONG_MIN || num != num)
 	{
-		return num;
+		return (num);
 	}
 	n = (long long)num;
 	d = (double)n;
@@ -59,7 +59,7 @@ double	ft_ceil(double num)
 
 	if (num >= (double)LLONG_MAX || num <= (double)LLONG_MIN || num != num)
 	{
-		return num;
+		return (num);
 	}
 	n = (long long)num;
 	d = (double)n;

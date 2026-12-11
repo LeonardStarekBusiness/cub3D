@@ -10,5 +10,10 @@
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "stack.h"
-#include "hashtable.h"
+
+#ifndef DATASTRUCTURES_H
+# define DATASTRUCTURES_H
+# include "stack.h"
+# include "hashtable.h"
+
+#endif //DATASTRUCTURES_H
