@@ -1,6 +1,6 @@
 #include "cub3D.h"
 
-int main()
+int main(int ac, char **av)
 {
 	//ARENA
 	arena_init();
@@ -56,19 +56,17 @@ int main()
 	} */
 	t_window win;
 	t_player player;
-	char **map = arena_malloc(sizeof(char *) * 9);
-	map[0] = heapstr("11111111");
-	map[1] = heapstr("10000001");
-	map[2] = heapstr("11111101");
-	map[3] = heapstr("10000001");
-	map[4] = heapstr("10000101");
-	map[5] = heapstr("10000011");
-	map[6] = heapstr("10000001");
-	map[7] = heapstr("11111111");
-	map[8] = NULL;
-
-	init_player(&player);
-	win.map = map;
+	t_config cfg;
+	if (ac != 2)
+		terminate("Usage: ./cub3D map.cub");
+	ft_bzero(&cfg, sizeof(cfg));
+	parse_cub(av[1], &cfg);
+	//cub_debug(&cfg);
+	win.player = &player;
+	win.cfg = &cfg;
+	init_player(&win);
+	win.map = cfg.map;
 	make_window(&win, &player);
+	cub_free(&cfg);
 	arena_destroy();
 }

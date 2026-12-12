@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 15:57:00 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/12 21:47:52 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,10 +110,22 @@ int	key_release(int key, void *data)
 
 #include <math.h>
 
-void move_player(t_player *player)
+int	translate(int x)
+{
+	int pos = (((double)x / (double)WIN_SIZE * 8.0));
+	return pos;
+}
+
+_Bool touch(t_vector pos, t_window *win)
+{
+	return (win->map[translate(pos.y)][translate(pos.x)] == '1');
+}
+
+void move_player(t_window *win)
 {
 	int speed = 3;
 	double angle_speed = 0.07;
+	t_player *player = win->player;
 	double cos_angle = cos(player->angle);
 	double sin_angle = sin(player->angle);
 
@@ -130,33 +142,42 @@ void move_player(t_player *player)
 	{
 		player->pos.x -= cos_angle * speed;
 		player->pos.y -= sin_angle * speed;
+		if (touch(player->pos, win))
+		{
+			player->pos.x += cos_angle * speed;
+			player->pos.y += sin_angle * speed;
+		}
 	}
 	if (player->key_up)
 	{
 		player->pos.x += cos_angle * speed;
 		player->pos.y += sin_angle * speed;
+		if (touch(player->pos, win))
+		{
+			player->pos.x -= cos_angle * speed;
+			player->pos.y -= sin_angle * speed;
+		}
 	}
 	if (player->key_right)
 	{
 		player->pos.x -= sin_angle * speed;
 		player->pos.y += cos_angle * speed;
+		if (touch(player->pos, win))
+		{
+			player->pos.x += sin_angle * speed;
+			player->pos.y -= cos_angle * speed;
+		}
 	}
 	if (player->key_left)
 	{
 		player->pos.x += sin_angle * speed;
 		player->pos.y -= cos_angle * speed;
+		if (touch(player->pos, win))
+		{
+			player->pos.x -= sin_angle * speed;
+			player->pos.y += cos_angle * speed;
+		}
 	}
-}
-
-int	translate(int x)
-{
-	int pos = (((double)x / (double)WIN_SIZE * 8.0));
-	return pos;
-}
-
-_Bool touch(t_vector pos, t_window *win)
-{
-	return (win->map[translate(pos.y)][translate(pos.x)] == '1');
 }
 
 double distance(double x, double y)
@@ -201,7 +222,7 @@ void	draw_line(t_window *win, t_vector start, int i)
 		}
 		while ((start_y + 1) < WIN_SIZE)
 		{
-			ft_put_pixel(win, (t_vector){i, start_y}, PURPLE + height/10);
+			ft_put_pixel(win, (t_vector){i, start_y}, PURPLE);
 			start_y++;
 		}
 	}
@@ -213,7 +234,7 @@ int	draw_window(void *win)
 	t_vector	pos;
 
 	window = (t_window *)win;
-	move_player(window->player);
+	move_player(window);
 	pos = window->player->pos;
 	// draw player
 	for (int x = 0; x < WIN_SIZE; x++)
@@ -267,10 +288,21 @@ void	make_window(t_window *win, t_player *player)
 	mlx_loop(win->mlx);
 }
 
-void	init_player(t_player *player)
+void	init_player(t_window *window)
 {
-	player->pos = (t_vector){WIN_SIZE / 2, WIN_SIZE / 2};
-	player->angle = HALFPI;
+	t_player	*player;
+
+	player = window->player;
+	player->pos = (t_vector){window->cfg->player_x * 128,
+		window->cfg->player_y * 128};
+	if (window->cfg->player_dir == 'N')
+		player->angle = -HALFPI;
+	else if (window->cfg->player_dir == 'E')
+		player->angle = 0;
+	else if (window->cfg->player_dir == 'W')
+		player->angle = PI;
+	else if (window->cfg->player_dir == 'S')
+		player->angle = HALFPI;
 	player->left_rotate = 0;
 	player->right_rotate = 0;
 	player->key_up = 0;

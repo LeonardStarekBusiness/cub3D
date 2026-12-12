@@ -1,14 +1,12 @@
-NAME		= parser.a
-CC		= cc
-AR		= ar
+NAME = parser.a
 
-CFLAGS		= -Wall -Wextra -Werror -g
-ARFLAGGEN	= rcs
+CFLAGGEN = -Wall -Wextra -Werror
+ARFLAGGEN = rcs
 
+CC = cc
+AR = ar
 
-LIBFT		= ../libft/libft.a
-
-SRCS		= debug.c \
+QUELLE_DATEIEN = debug.c \
 			free.c \
 			line.c \
 			read_file.c \
@@ -26,22 +24,33 @@ SRCS		= debug.c \
 			../libft/ft_lstlast.c \
 			../libft/ft_lstmap.c \
 			../libft/ft_lstnew.c \
-			../libft/ft_lstsize.c
+			../libft/ft_lstsize.c \
+			../libft/ft_isdigit.c \
+			../libft/ft_substr.c \
+			../libft/ft_strncmp.c \
+			../libft/ft_putendl_fd.c \
+			../libft/ft_putstr_fd.c \
+			../libft/ft_putnbr_fd.c \
+			../libft/ft_putchar_fd.c \
+			../libft/ft_strdup.c \
+			../libft/get_next_line_bonus.c \
+			../libft/get_next_line_utils_bonus.c 
 
-OBJS		= $(SRCS:.c=.o)
+OBJEKT_DATEIEN = $(QUELLE_DATEIEN:.c=.o)
+
 
 all: $(NAME)
 
 %.o: %.c
-	$(CC) $(CFLAGS) -c $< -o $@
+	$(CC) $(CFLAGGEN) -c $< -o $@
 
-$(NAME): $(LIBFT) $(OBJS)
+$(NAME): $(OBJEKT_DATEIEN)
 	$(AR) $(ARFLAGGEN) $(NAME) $(OBJEKT_DATEIEN)
 
-clean:
-	rm -f $(OBJS)
+clean: 
+	rm -f $(OBJEKT_DATEIEN)
 
-fclean: clean
+fclean: clean 
 	rm -f $(NAME)
 
 re: fclean all

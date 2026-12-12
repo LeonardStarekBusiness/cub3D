@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 15:56:52 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/12 21:38:56 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 # include <mlx.h>
 # include "../math/complex_math.h"
 # include "../arena/arena.h"
+# include "../parser/parser.h"
 # define KEY_C 99
 # define ARROW_LEFT   65361
 # define ARROW_UP     65362
@@ -69,9 +70,10 @@ typedef struct s_window
 	t_player	*player;
 
 	char		**map;
+	t_config	*cfg;
 }				t_window;
 
-void	init_player(t_player *player);
+void	init_player(t_window *window);
 void	make_window(t_window *win, t_player *player);
 void	ft_put_pixel(t_window *win, t_vector pixel, int color);
 
