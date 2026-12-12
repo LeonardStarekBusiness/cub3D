@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 21:47:52 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/12 22:30:28 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -110,20 +110,21 @@ int	key_release(int key, void *data)
 
 #include <math.h>
 
-int	translate(int x)
+t_vector	translate(t_vector pos)
 {
-	int pos = (((double)x / (double)WIN_SIZE * 8.0));
+	pos.x /= BLOCK_SIZE;
+	pos.y /= BLOCK_SIZE;
 	return pos;
 }
 
 _Bool touch(t_vector pos, t_window *win)
 {
-	return (win->map[translate(pos.y)][translate(pos.x)] == '1');
+	return (win->map[(int)pos.y / BLOCK_SIZE][(int)pos.x / BLOCK_SIZE] == '1');
 }
 
 void move_player(t_window *win)
 {
-	int speed = 3;
+	int speed = 6;
 	double angle_speed = 0.07;
 	t_player *player = win->player;
 	double cos_angle = cos(player->angle);
@@ -212,15 +213,17 @@ void	draw_line(t_window *win, t_vector start, int i)
 	if(!DEBUG)
 	{
 		float dist = fixed_dist(win->player->pos.x, win->player->pos.y, ray.x, ray.y, win->player->angle);
-		float height = ft_clamp(50 / dist, 0, 1) * (WIN_SIZE);
+		float height = ft_clamp(64 / dist, 0, 1) * (WIN_SIZE);
 		int start_y = (WIN_SIZE - height) / 2;
 		int end = start_y + height;
+		for (int j = 0; j < start_y; j++)
+			ft_put_pixel(win, (t_vector){i, j}, CYAN);
 		while(start_y < end)
 		{
 			ft_put_pixel(win, (t_vector){i, start_y}, (int)ft_clamp((1 + (height / 2)), 1, 255));
 			start_y++;
 		}
-		while ((start_y + 1) < WIN_SIZE)
+		while (start_y < WIN_SIZE)
 		{
 			ft_put_pixel(win, (t_vector){i, start_y}, PURPLE);
 			start_y++;
@@ -231,11 +234,11 @@ void	draw_line(t_window *win, t_vector start, int i)
 int	draw_window(void *win)
 {
 	t_window	*window;
-	t_vector	pos;
+	//t_vector	pos;
 
 	window = (t_window *)win;
 	move_player(window);
-	pos = window->player->pos;
+	//pos = window->player->pos;
 	// draw player
 	for (int x = 0; x < WIN_SIZE; x++)
 	{
@@ -243,15 +246,15 @@ int	draw_window(void *win)
 		{
 			if (!DEBUG)
 				ft_put_pixel(win, (t_vector){x,y}, 0);
-			else
+			/*else
 			{
-				if (window->map[translate(y)][translate(x)] == '1')
+				if (window->map[translate(window->cfg, ).y][translate(x)] == '1')
 					ft_put_pixel(win, (t_vector){x,y}, RED);
 				else if (abs_float(pos.x - x) < 25 && abs_float(pos.y - y) < 25)
 					ft_put_pixel(win, (t_vector){x,y}, CYAN);
 				else
 					ft_put_pixel(win, (t_vector){x,y}, 0);
-			}
+			} */
 		}
 	}
 	double fov = PI / 3 / WIN_SIZE;
@@ -280,7 +283,7 @@ void	make_window(t_window *win, t_player *player)
 			&win->endian);
 	win->player = player;
 	mlx_hook(win->window, 17, 1L << 17, window_exit, win);
-	mlx_hook(win->window, 12, 1L << 15, draw_window, win);
+	//mlx_hook(win->window, 12, 1L << 15, draw_window, win);
 	mlx_hook(win->window, 2, 1L << 0, key_hook, win);
 	mlx_hook(win->window, 3, 1L << 1, key_release, win);
 	// mlx_hook(win->window, 4, 1L << 2, mouse_hook, win);
@@ -293,8 +296,8 @@ void	init_player(t_window *window)
 	t_player	*player;
 
 	player = window->player;
-	player->pos = (t_vector){window->cfg->player_x * 128,
-		window->cfg->player_y * 128};
+	player->pos = (t_vector){window->cfg->player_x * BLOCK_SIZE,
+		window->cfg->player_y * BLOCK_SIZE};
 	if (window->cfg->player_dir == 'N')
 		player->angle = -HALFPI;
 	else if (window->cfg->player_dir == 'E')

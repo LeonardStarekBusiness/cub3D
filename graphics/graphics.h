@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 21:38:56 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/12 22:19:39 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,6 +38,9 @@
 # define KEY_D 100
 # ifndef DEBUG
 #  define DEBUG 0
+# endif
+# ifndef BLOCK_SIZE
+#  define BLOCK_SIZE 128
 # endif
 # ifndef WIN_SIZE
 #  define WIN_SIZE 1000
