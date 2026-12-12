@@ -32,5 +32,6 @@ void	*arena_malloc(size_t n);
 void	terminate(char *msg);
 void	*arena_destroy(void);
 void	arena_free(void *ptr);
+char	*heapstr(char *content);
 
 #endif //ARENA_H

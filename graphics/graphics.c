@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/11 23:31:10 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/12 15:57:00 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -30,14 +30,16 @@ double	abs_float(double num)
 
 void	ft_put_pixel(t_window *win, t_vector pixel, int color)
 {
+	if (pixel.x >= WIN_SIZE || pixel.y >= WIN_SIZE || pixel.x < 0 || pixel.y < 0)
+		return ;
 	win->addr[(int)pixel.y * (win->line_len / 4) + (int)pixel.x]
 		= color;
-	win->addr[(int)pixel.y * (win->line_len / 4) + (int)(pixel.x + 1)]
+	/*win->addr[(int)pixel.y * (win->line_len / 4) + (int)(pixel.x + 1)]
 		= color;
 	win->addr[(int)(pixel.y + 1) * (win->line_len / 4) + (int)pixel.x]
 		= color;
 	win->addr[(int)(pixel.y + 1) * (win->line_len / 4) + (int)(pixel.x + 1)]
-		= color;
+		= color;*/
 }
 
 int	window_exit(void *data)
@@ -56,6 +58,7 @@ int	window_exit(void *data)
 		mlx_destroy_display(window->mlx);
 		free(window->mlx);
 	}
+	arena_destroy();
 	exit(0);
 	return (0);
 }
@@ -105,49 +108,103 @@ int	key_release(int key, void *data)
 	return (0);
 }
 
-int	move_player(t_player *player)
+#include <math.h>
+
+void move_player(t_player *player)
 {
-	double cos_angle = ft_cos(player->angle);
-	double sin_angle = ft_sin(player->angle);
-	t_vector *pos = &player->pos;
-	
+	int speed = 3;
+	double angle_speed = 0.07;
+	double cos_angle = cos(player->angle);
+	double sin_angle = sin(player->angle);
+
 	if (player->left_rotate)
-		player->angle -= 0.1;
+		player->angle -= angle_speed;
 	if (player->right_rotate)
-		player->angle += 0.1;
+		player->angle += angle_speed;
 	if (player->angle > TWOPI)
 		player->angle = 0;
-	if (player->angle < 0)
-		player->angle = TWOPI;
+	if (player->angle < -TWOPI)
+		player->angle = 0;
 
-	if (player->key_up)
-	{
-		pos->x += cos_angle * 2;
-		pos->y += sin_angle * 2;
-	}
 	if (player->key_down)
 	{
-		pos->x -= cos_angle * 2;
-		pos->y -= sin_angle * 2;
+		player->pos.x -= cos_angle * speed;
+		player->pos.y -= sin_angle * speed;
 	}
-	if (player->key_left)
+	if (player->key_up)
 	{
-		pos->x += cos_angle * 2;
-		pos->y -= sin_angle * 2;
+		player->pos.x += cos_angle * speed;
+		player->pos.y += sin_angle * speed;
 	}
 	if (player->key_right)
 	{
-		pos->x -= cos_angle * 2;
-		pos->y += sin_angle * 2;
+		player->pos.x -= sin_angle * speed;
+		player->pos.y += cos_angle * speed;
 	}
-	return (0);
+	if (player->key_left)
+	{
+		player->pos.x += sin_angle * speed;
+		player->pos.y -= cos_angle * speed;
+	}
 }
-
 
 int	translate(int x)
 {
 	int pos = (((double)x / (double)WIN_SIZE * 8.0));
 	return pos;
+}
+
+_Bool touch(t_vector pos, t_window *win)
+{
+	return (win->map[translate(pos.y)][translate(pos.x)] == '1');
+}
+
+double distance(double x, double y)
+{
+	return sqrt(x * x + y * y);
+}
+
+
+float fixed_dist(float x1, float y1, float x2, float y2, double p_angle)
+{
+	float delta_x = x2 - x1;
+	float delta_y = y2 - y1;
+	float angle = atan2(delta_y, delta_x) - p_angle;
+	float fix_dist = distance(delta_x, delta_y) * cos(angle);
+	return fix_dist;
+}
+
+void	draw_line(t_window *win, t_vector start, int i)
+{
+	double cos_angle = cos(start.x);
+	double sin_angle = sin(start.x);
+	t_vector ray = win->player->pos;
+	ray.x += cos_angle;
+	ray.y += sin_angle;
+	while (!touch(ray, win))
+	{
+		if (DEBUG)
+			ft_put_pixel(win, ray, BLUE);
+		ray.x += cos_angle;
+		ray.y += sin_angle;
+	}
+	if(!DEBUG)
+	{
+		float dist = fixed_dist(win->player->pos.x, win->player->pos.y, ray.x, ray.y, win->player->angle);
+		float height = ft_clamp(50 / dist, 0, 1) * (WIN_SIZE);
+		int start_y = (WIN_SIZE - height) / 2;
+		int end = start_y + height;
+		while(start_y < end)
+		{
+			ft_put_pixel(win, (t_vector){i, start_y}, (int)ft_clamp((1 + (height / 2)), 1, 255));
+			start_y++;
+		}
+		while ((start_y + 1) < WIN_SIZE)
+		{
+			ft_put_pixel(win, (t_vector){i, start_y}, PURPLE + height/10);
+			start_y++;
+		}
+	}
 }
 
 int	draw_window(void *win)
@@ -158,18 +215,34 @@ int	draw_window(void *win)
 	window = (t_window *)win;
 	move_player(window->player);
 	pos = window->player->pos;
+	// draw player
 	for (int x = 0; x < WIN_SIZE; x++)
 	{
 		for (int y = 0; y < WIN_SIZE; y++)
 		{
-			if (window->map[translate(x)][translate(y)] == '1')
-				ft_put_pixel(win, (t_vector){x,y}, RED);
-			else if (abs_float(pos.x - x) < 25 && abs_float(pos.y - y) < 25)
-				ft_put_pixel(win, (t_vector){x,y}, CYAN);
-			else
+			if (!DEBUG)
 				ft_put_pixel(win, (t_vector){x,y}, 0);
+			else
+			{
+				if (window->map[translate(y)][translate(x)] == '1')
+					ft_put_pixel(win, (t_vector){x,y}, RED);
+				else if (abs_float(pos.x - x) < 25 && abs_float(pos.y - y) < 25)
+					ft_put_pixel(win, (t_vector){x,y}, CYAN);
+				else
+					ft_put_pixel(win, (t_vector){x,y}, 0);
+			}
 		}
 	}
+	double fov = PI / 3 / WIN_SIZE;
+	double startx = window->player->angle - PI / 6;
+	int i = 0;
+	while (i < WIN_SIZE)
+	{
+		draw_line(window, (t_vector){startx, i}, i);
+		startx += fov;
+		i++;
+	}
+	// update buffer
 	mlx_put_image_to_window(window->mlx, window->window, window->img, window->endian, window->endian);
 	return 0;
 }

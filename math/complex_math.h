@@ -20,7 +20,7 @@
 # define PIANDHALF 4.71238898038
 # define THREEHALFS 1.5F
 # define DEGTORAD 0.01745329251
-# define FASTMATH 1
+# define FASTMATH 0
 
 // The vector can be interpreted as a vector or complex number
 // depending on the operation.

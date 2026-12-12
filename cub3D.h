@@ -17,5 +17,6 @@
 # include "libft/libft.h"
 # include "graphics/graphics.h"
 # include "arena/arena.h"
+# include "parser/parser.h"
 
 #endif //CUB3D_H

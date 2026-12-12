@@ -17,7 +17,9 @@ QUELLE_DATEIEN = ft_isalpha.c ft_isdigit.c ft_isalnum.c ft_isascii.c ft_isprint.
 	ft_split.c ft_strjoin.c ft_strtrim.c ft_substr.c \
 	ft_calloc.c \
 	ft_printf.c utils/ft_put_low_hex.c utils/ft_put_upper_hex.c utils/ft_putchar.c utils/ft_putnbr.c utils/ft_putptr.c utils/ft_putstr.c utils/ft_putuint.c \
-	get_next_line_bonus.c get_next_line_utils_bonus.c
+	get_next_line_bonus.c get_next_line_utils_bonus.c \
+	ft_lstnew.c ft_lstadd_front.c ft_lstsize.c ft_lstlast.c ft_lstadd_back.c\
+	ft_lstdelone.c ft_lstclear.c ft_lstiter.c ft_lstmap.c
 
 OBJEKT_DATEIEN = $(QUELLE_DATEIEN:.c=.o)
 

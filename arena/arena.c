@@ -169,3 +169,15 @@ _Noreturn void	terminate(char *msg)
 	write(2, "\n", 1);
 	exit(1);
 }
+
+char	*heapstr(char *content)
+{
+	char	*hstr;
+	size_t	l;
+
+	l = ft_strlen(content);
+	hstr = arena_malloc(l + 1);
+	ft_memcpy(hstr, content, l);
+	hstr[l] = 0;
+	return (hstr);
+}

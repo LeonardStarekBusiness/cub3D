@@ -13,23 +13,23 @@
 #include <stdbool.h>
 #include <stdlib.h>
 
-typedef struct s_list
+typedef struct s_list_node
 {
 	unsigned long	key;
 	void			*value;
-	struct s_list	*next;
-}				t_list;
+	struct s_list_node	*next;
+}				t_list_node;
 
 typedef struct s_hashtable
 {
 	unsigned long	size;
-	t_list			**lists;
+	t_list_node			**lists;
 }				t_hashtable;
 
 t_hashtable	*new_hashtable(unsigned long m);
 void		delete_hashtable(t_hashtable *table);
 bool		hash_insert(t_hashtable *table, unsigned long key, void *value);
 void		*hash_get(t_hashtable *table, unsigned long key);
-t_list		*ft_lstnew(unsigned long key, void *value);
-bool		ft_lstadd(t_list *list, unsigned long key, void *value);
-void		ft_lstfree(t_list *ptr);
+t_list_node		*ft_listnew(unsigned long key, void *value);
+bool		ft_listadd(t_list_node *list, unsigned long key, void *value);
+void		ft_listfree(t_list_node *ptr);

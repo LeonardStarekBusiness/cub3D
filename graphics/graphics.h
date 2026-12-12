@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/11 21:15:55 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/12 15:56:52 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define GRAPHICS_H
 # include <mlx.h>
 # include "../math/complex_math.h"
+# include "../arena/arena.h"
 # define KEY_C 99
 # define ARROW_LEFT   65361
 # define ARROW_UP     65362
@@ -34,8 +35,11 @@
 # define KEY_A 97
 # define KEY_S 115
 # define KEY_D 100
+# ifndef DEBUG
+#  define DEBUG 0
+# endif
 # ifndef WIN_SIZE
-#  define WIN_SIZE 800
+#  define WIN_SIZE 1000
 # endif
 
 typedef struct	s_player

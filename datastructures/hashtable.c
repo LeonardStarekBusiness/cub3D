@@ -21,7 +21,7 @@ t_hashtable	*new_hashtable(unsigned long m)
 	new = malloc(sizeof(t_hashtable));
 	if (!new)
 		return (NULL);
-	new->lists = malloc(m * sizeof(t_list));
+	new->lists = malloc(m * sizeof(t_list_node));
 	while (i < m)
 	{
 		new->lists[i] = NULL;
@@ -42,7 +42,7 @@ void	delete_hashtable(t_hashtable *table)
 	i = 0;
 	while (i < table->size)
 	{
-		ft_lstfree(table->lists[i]);
+		ft_listfree(table->lists[i]);
 		i++;
 	}
 	free(table->lists);
@@ -61,16 +61,16 @@ bool	hash_insert(t_hashtable *table, unsigned long key, void *value)
 
 	i = hash(key, table->size);
 	if (table->lists[i])
-		return (ft_lstadd(table->lists[i], key, value));
+		return (ft_listadd(table->lists[i], key, value));
 	else
-		table->lists[i] = ft_lstnew(key, value);
+		table->lists[i] = ft_listnew(key, value);
 	return (0);
 }
 
 void	*hash_get(t_hashtable *table, unsigned long key)
 {
 	int		i;
-	t_list	*lst;
+	t_list_node	*lst;
 
 	i = hash(key, table->size);
 	lst = table->lists[i];

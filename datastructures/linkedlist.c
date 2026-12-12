@@ -12,20 +12,20 @@
 
 #include "hashtable.h"
 
-t_list	*ft_lstnew(unsigned long key, void *value)
+t_list_node	*ft_listnew(unsigned long key, void *value)
 {
-	t_list	*new;
+	t_list_node	*new;
 
-	new = malloc(sizeof(t_list));
+	new = malloc(sizeof(t_list_node));
 	new->key = key;
 	new->value = value;
 	new->next = NULL;
 	return (new);
 }
 
-bool	ft_lstadd(t_list *list, unsigned long key, void *value)
+bool	ft_listadd(t_list_node *list, unsigned long key, void *value)
 {
-	t_list			*appendix;
+	t_list_node			*appendix;
 
 	if (!list)
 		return (1);
@@ -41,7 +41,7 @@ bool	ft_lstadd(t_list *list, unsigned long key, void *value)
 			break ;
 		list = list->next;
 	}
-	appendix = malloc(sizeof(t_list));
+	appendix = malloc(sizeof(t_list_node));
 	if (!appendix)
 		return (1);
 	appendix->key = key;
@@ -51,7 +51,7 @@ bool	ft_lstadd(t_list *list, unsigned long key, void *value)
 	return (0);
 }
 
-void	ft_lstfree(t_list *ptr)
+void	ft_listfree(t_list_node *ptr)
 {
 	if (!ptr)
 		return ;
@@ -62,7 +62,7 @@ void	ft_lstfree(t_list *ptr)
 	}
 	else
 	{
-		ft_lstfree(ptr->next);
+		ft_listfree(ptr->next);
 		free(ptr->value);
 		free(ptr);
 	}

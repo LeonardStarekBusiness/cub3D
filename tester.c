@@ -2,10 +2,9 @@
 
 int main()
 {
-	/*
 	//ARENA
 	arena_init();
-
+/*
 	//MATH
 	t_vec2 vector = {{1,0}};
 	vector.complex = c_rotate(vector.complex, 45);
@@ -57,15 +56,15 @@ int main()
 	} */
 	t_window win;
 	t_player player;
-	char **map = malloc(sizeof(char *) * 9);
-	map[0] = ft_strdup("11110001");
-	map[1] = ft_strdup("10000001");
-	map[2] = ft_strdup("10010001");
-	map[3] = ft_strdup("10000001");
-	map[4] = ft_strdup("10000101");
-	map[5] = ft_strdup("10000011");
-	map[6] = ft_strdup("10000001");
-	map[7] = ft_strdup("11111111");
+	char **map = arena_malloc(sizeof(char *) * 9);
+	map[0] = heapstr("11111111");
+	map[1] = heapstr("10000001");
+	map[2] = heapstr("11111101");
+	map[3] = heapstr("10000001");
+	map[4] = heapstr("10000101");
+	map[5] = heapstr("10000011");
+	map[6] = heapstr("10000001");
+	map[7] = heapstr("11111111");
 	map[8] = NULL;
 
 	init_player(&player);
