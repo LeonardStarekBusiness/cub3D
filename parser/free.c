@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:00:00 by saecker           #+#    #+#             */
-/*   Updated: 2026/12/14 09:10:35 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 09:24:59 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -46,7 +46,6 @@ void	cub_free(t_config *cfg)
 void	parse_fail(t_parse *p, const char *msg)
 {
 	ft_putendl_fd("Error", 2);
-	ft_putendl_fd((char *)msg, 2);
 	if (p)
 	{
 		if (p->fd >= 0)
@@ -54,5 +53,5 @@ void	parse_fail(t_parse *p, const char *msg)
 		ft_lstclear(&p->lines, arena_free);
 		cub_free(p->cfg);
 	}
-	exit(1);
+	terminate((char *)msg);
 }
