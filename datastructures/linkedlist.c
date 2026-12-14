@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   linkedlist.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 14:11:28 by lstarek           #+#    #+#             */
-/*   Updated: 2026/11/03 18:28:56 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:07:13 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@ t_list_node	*ft_listnew(unsigned long key, void *value)
 {
 	t_list_node	*new;
 
-	new = malloc(sizeof(t_list_node));
+	new = arena_malloc(sizeof(t_list_node));
 	new->key = key;
 	new->value = value;
 	new->next = NULL;
@@ -33,7 +33,7 @@ bool	ft_listadd(t_list_node *list, unsigned long key, void *value)
 	{
 		if (list->key == key)
 		{
-			free(list->value);
+			arena_free(list->value);
 			list->value = value;
 			return (0);
 		}
@@ -41,7 +41,7 @@ bool	ft_listadd(t_list_node *list, unsigned long key, void *value)
 			break ;
 		list = list->next;
 	}
-	appendix = malloc(sizeof(t_list_node));
+	appendix = arena_malloc(sizeof(t_list_node));
 	if (!appendix)
 		return (1);
 	appendix->key = key;
@@ -57,13 +57,13 @@ void	ft_listfree(t_list_node *ptr)
 		return ;
 	if (ptr->next == NULL)
 	{
-		free(ptr->value);
-		free(ptr);
+		arena_free(ptr->value);
+		arena_free(ptr);
 	}
 	else
 	{
 		ft_listfree(ptr->next);
-		free(ptr->value);
-		free(ptr);
+		arena_free(ptr->value);
+		arena_free(ptr);
 	}
 }

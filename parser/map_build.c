@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   map_build.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saecker <saecker@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:00:00 by saecker           #+#    #+#             */
-/*   Updated: 2026/11/10 08:00:00 by saecker          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:09:15 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,7 +56,7 @@ static char	*pad_row(t_parse *p, char *src)
 	int		w;
 
 	w = p->cfg->map_w;
-	row = malloc((size_t)w + 1);
+	row = arena_malloc((size_t)w + 1);
 	if (!row)
 		parse_fail(p, "malloc failed");
 	i = 0;
@@ -78,7 +78,7 @@ static void	alloc_rows(t_parse *p)
 {
 	int	y;
 
-	p->cfg->map = malloc(sizeof(char *) * ((size_t)p->cfg->map_h + 1));
+	p->cfg->map = arena_malloc(sizeof(char *) * ((size_t)p->cfg->map_h + 1));
 	if (!p->cfg->map)
 		parse_fail(p, "malloc failed");
 	y = 0;

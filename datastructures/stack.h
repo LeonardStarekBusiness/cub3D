@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.h                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/24 17:17:43 by lstarek           #+#    #+#             */
-/*   Updated: 2026/11/03 18:31:53 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 08:58:13 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,6 +14,7 @@
 # define STACK_H
 # include <stdbool.h>
 # include "../libft/libft.h"
+# include "../arena/arena.h"
 # define NPOS 65535
 
 typedef struct s_stack

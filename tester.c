@@ -21,21 +21,21 @@ int main(int ac, char **av)
 		push(&stack1, i);
 	while (!isempty(stack1))
 		printf("popped %d\n", pop(&stack1));
-	del(&stack1); 
+	//del(&stack1); 
 
 	//HASHTABLE
 	t_hashtable *tisch = new_hashtable(10);
-	hash_insert(tisch, 1, ft_strdup("funny"));
-	hash_insert(tisch, 1, ft_strdup("unfunny"));
-	hash_insert(tisch, 11, ft_strdup("DER TOODE NAHHHT"));
-	hash_insert(tisch, 22, ft_strdup("book of the dead"));
+	hash_insert(tisch, 1, heapstr("funny"));
+	hash_insert(tisch, 1, heapstr("unfunny"));
+	hash_insert(tisch, 11, heapstr("DER TOODE NAHHHT"));
+	hash_insert(tisch, 22, heapstr("book of the dead"));
 	printf("1: %s\n", (char *)hash_get(tisch, 1));
 	printf("11: %s\n", (char *)hash_get(tisch, 11));
 	printf("22: %s\n", (char *)hash_get(tisch, 22));
-	delete_hashtable(tisch);
+	//delete_hashtable(tisch);
 
 	//MORE ARENA
-	char *str = arena_malloc(INIT_SIZE - 50);
+	char *str = arena_malloc(250);
 	char *str2 = arena_malloc(50);
 	ft_memcpy(str, "this is not a test", 19);
 	printf("arena: %s\n", str);
@@ -53,7 +53,9 @@ int main(int ac, char **av)
 		printf("ptr: %zu\n", (size_t)baal);
 		if (i%2)
 			arena_free(baal);
-	} */
+	} 
+	arena_destroy();
+	return 0; */
 	t_window win;
 	t_player player;
 	t_config cfg;

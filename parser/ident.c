@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ident.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saecker <saecker@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:00:00 by saecker           #+#    #+#             */
-/*   Updated: 2026/11/10 08:00:00 by saecker          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:09:57 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,7 +60,7 @@ static char	*dup_path(t_parse *p, char *raw)
 		a++;
 	if (path[a])
 	{
-		free(path);
+		arena_free(path);
 		parse_fail(p, "invalid texture path");
 	}
 	return (path);
@@ -76,7 +76,7 @@ static void	open_tex(t_parse *p, char *path)
 	{
 		if (fd >= 0)
 			close(fd);
-		free(path);
+		arena_free(path);
 		parse_fail(p, "invalid texture path");
 	}
 	close(fd);

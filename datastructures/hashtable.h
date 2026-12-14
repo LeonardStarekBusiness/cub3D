@@ -3,15 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   hashtable.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 13:58:30 by lstarek           #+#    #+#             */
-/*   Updated: 2026/11/03 18:32:17 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 08:58:46 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include <stdbool.h>
-#include <stdlib.h>
+#ifndef HASHTABLE_H
+# define HASHTABLE_H
+# include <stdbool.h>
+# include <stdlib.h>
+# include "../arena/arena.h"
 
 typedef struct s_list_node
 {
@@ -33,3 +36,5 @@ void		*hash_get(t_hashtable *table, unsigned long key);
 t_list_node		*ft_listnew(unsigned long key, void *value);
 bool		ft_listadd(t_list_node *list, unsigned long key, void *value);
 void		ft_listfree(t_list_node *ptr);
+
+#endif //HASHTABLE_H

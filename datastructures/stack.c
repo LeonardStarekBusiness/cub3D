@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack.c                                            :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/03 18:29:04 by lstarek           #+#    #+#             */
-/*   Updated: 2026/11/03 18:29:05 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:07:20 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,11 +20,11 @@ bool	push(t_stack *stack, int val)
 		return (false);
 	if (stack->size == stack->max_size)
 	{
-		tmp = calloc(stack->max_size * 2, sizeof(int));
+		tmp = arena_malloc(stack->max_size * 2 * sizeof(int));
 		if (!tmp)
 			return (false);
 		ft_memcpy(tmp, stack->content, stack->size * sizeof(int));
-		free(stack->content);
+		arena_free(stack->content);
 		stack->content = tmp;
 		stack->max_size *= 2;
 	}
@@ -50,7 +50,7 @@ t_stack	stack(void)
 {
 	t_stack	new;
 
-	new.content = malloc(8 * sizeof(int));
+	new.content = arena_malloc(8 * sizeof(int));
 	new.size = 0;
 	new.max_size = 8;
 	return (new);
@@ -58,7 +58,7 @@ t_stack	stack(void)
 
 void	del(t_stack *stack)
 {
-	free(stack->content);
+	arena_free(stack->content);
 	stack->content = NULL;
 	stack->size = NPOS;
 	stack->max_size = NPOS;

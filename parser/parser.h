@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parser.h                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saecker <saecker@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:00:00 by saecker           #+#    #+#             */
-/*   Updated: 2026/11/10 08:00:00 by saecker          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:08:57 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 
 # include "../libft/get_next_line_bonus.h"
 # include "../libft/libft.h"
+# include "../arena/arena.h"
 
 # define GOT_NO 1
 # define GOT_SO 2

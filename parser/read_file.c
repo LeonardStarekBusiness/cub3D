@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   read_file.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saecker <saecker@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:00:00 by saecker           #+#    #+#             */
-/*   Updated: 2026/11/10 08:00:00 by saecker          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:09:49 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ static void	push_line(t_parse *p, char *line)
 	node = ft_lstnew(line);
 	if (!node)
 	{
-		free(line);
+		arena_free(line);
 		parse_fail(p, "malloc failed");
 	}
 	ft_lstadd_back(&p->lines, node);

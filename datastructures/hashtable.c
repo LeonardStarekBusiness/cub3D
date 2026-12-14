@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   hashtable.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/30 14:04:32 by lstarek           #+#    #+#             */
-/*   Updated: 2026/11/03 18:32:39 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:03:31 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,10 +18,10 @@ t_hashtable	*new_hashtable(unsigned long m)
 	unsigned long	i;
 
 	i = 0;
-	new = malloc(sizeof(t_hashtable));
+	new = arena_malloc(sizeof(t_hashtable));
 	if (!new)
 		return (NULL);
-	new->lists = malloc(m * sizeof(t_list_node));
+	new->lists = arena_malloc(m * sizeof(t_list_node));
 	while (i < m)
 	{
 		new->lists[i] = NULL;
@@ -45,9 +45,9 @@ void	delete_hashtable(t_hashtable *table)
 		ft_listfree(table->lists[i]);
 		i++;
 	}
-	free(table->lists);
+	arena_free(table->lists);
 	table->lists = NULL;
-	free(table);
+	arena_free(table);
 }
 
 unsigned long	hash(unsigned long key, unsigned long m)

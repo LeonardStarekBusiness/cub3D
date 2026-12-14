@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   free.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: saecker <saecker@student.42vienna.com>     +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/10 08:00:00 by saecker           #+#    #+#             */
-/*   Updated: 2026/11/10 08:00:00 by saecker          ###   ########.fr       */
+/*   Updated: 2026/12/14 09:10:35 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,20 +21,20 @@ static void	free_map(char **map)
 	i = 0;
 	while (map[i])
 	{
-		free(map[i]);
+		arena_free(map[i]);
 		i++;
 	}
-	free(map);
+	arena_free(map);
 }
 
 void	cub_free(t_config *cfg)
 {
 	if (!cfg)
 		return ;
-	free(cfg->tex_no);
-	free(cfg->tex_so);
-	free(cfg->tex_we);
-	free(cfg->tex_ea);
+	arena_free(cfg->tex_no);
+	arena_free(cfg->tex_so);
+	arena_free(cfg->tex_we);
+	arena_free(cfg->tex_ea);
 	free_map(cfg->map);
 	cfg->tex_no = NULL;
 	cfg->tex_so = NULL;
@@ -51,7 +51,7 @@ void	parse_fail(t_parse *p, const char *msg)
 	{
 		if (p->fd >= 0)
 			close(p->fd);
-		ft_lstclear(&p->lines, free);
+		ft_lstclear(&p->lines, arena_free);
 		cub_free(p->cfg);
 	}
 	exit(1);
