@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 19:26:06 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/14 14:51:05 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 16:56:02 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,6 +67,28 @@ float	ft_ceil(float num)
 		return (d + 1);
 	else
 		return (d);
+}
+
+int		abs_int(int num)
+{
+	if (num > 0)
+		return (num);
+	return (-num);
+}
+
+float	abs_float(float num)
+{
+	if (num > 0)
+		return (num);
+	return (-num);
+}
+
+int		ftoi(float num)
+{
+	float	a = abs_float(num);
+	if ((a - ft_floor(a)) > 0.5)
+		return (ft_ceil(num));
+	return (ft_floor(num));
 }
 
 //min max clamp floor ceil

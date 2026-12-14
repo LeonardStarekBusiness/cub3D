@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:24:55 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/14 15:19:17 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 19:21:22 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,6 +15,7 @@
 # include <stdbool.h>
 # include <stdio.h>
 # define PI 3.14159265358979323846
+# define THREEQUARTERPI 2.35619449
 # define HALFPI 1.57079632679
 # define TWOPI 6.28318530718
 # define PIANDHALF 4.71238898038
@@ -64,6 +65,7 @@ t_vector	vec_normalize(t_vector vec);
 float		ft_sin(float x);
 float		ft_cos(float x);
 t_complex	c_rotate(t_complex vec, float deg);
+float		ft_atan2(float y, float x);
 
 // HELPERS
 void		print_complex(t_complex num);
@@ -79,5 +81,8 @@ float		ft_max(float a, float b);
 float		ft_clamp(float num, float min, float max);
 float		ft_floor(float num);
 float		ft_ceil(float num);
+int			abs_int(int num);
+float		abs_float(float num);
+int			ftoi(float num);
 
 #endif //COMPLEX_MATH_H

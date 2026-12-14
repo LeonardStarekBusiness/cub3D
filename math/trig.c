@@ -6,52 +6,43 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 15:12:30 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/14 14:51:08 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 19:14:56 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "complex_math.h"
 
-// Limits range, attempts to precompute fixed values,
-// then approximates taylor series.
-float	ft_sin(float x)
+// Taylor series (=polynomial approximation) of the cos() function.
+float	cos_taylor(float x)
 {
-	while (x > PI)
-		x -= TWOPI;
-	while (x < -PI)
-		x += TWOPI;
-	if (is_eq_float(x, 0))
-		return (0);
-	if (is_eq_float(x, HALFPI))
-		return (1);
-	if (is_eq_float(x, PI))
-		return (0);
-	if (is_eq_float(x, PIANDHALF))
-		return (-1);
-	return (x
-		- ((x * x * x) / 6)
-		+ ((x * x * x * x * x) / 120)
-		- (x * x * x * x * x * x * x) / 5040);
+	return (1
+		- ((x * x) / 2.0)
+		+ ((x * x * x * x) / 24.0)
+		- (x * x * x * x * x * x) / 720.0);
 }
 
-// Limits range, attempts to precompute fixed values,
-// then approximates taylor series.
+// Wraps the number around a small range and abuses the symmetry of the sine function.
+// The final calculation is done using a taylor approximation.
 float	ft_cos(float x)
 {
-	while (x > PI)
+	if (x < 0)
+		x = -x;
+	while (x > TWOPI)
 		x -= TWOPI;
-	while (x < -PI)
-		x += TWOPI;
-	if (is_eq_float(x, 0))
+	if (is_eq_float(0.0, x))
 		return (1);
-	if (is_eq_float(x, HALFPI))
-		return (0);
-	if (is_eq_float(x, PI))
-		return (-1);
-	if (is_eq_float(x, PIANDHALF))
-		return (0);
-	return (1
-		- ((x * x) / 2)
-		+ ((x * x * x * x) / 24)
-		- ((x * x * x * x * x) / 720));
+	if (x < HALFPI)
+		return cos_taylor(x);
+	if (x >= HALFPI && x < PI)
+		return (-cos_taylor(HALFPI - (x - HALFPI)));
+	if (x >= PI && x < PIANDHALF)
+		return (-cos_taylor(x - PI));
+	else
+	 	return (cos_taylor(HALFPI - (x - PIANDHALF)));
+}
+
+// Calculates sin(x) based on cos(x)
+float	ft_sin(float x)
+{
+	return (ft_cos(x - HALFPI));
 }

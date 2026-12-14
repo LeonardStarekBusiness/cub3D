@@ -6,35 +6,13 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/14 15:40:43 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 19:23:47 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 # include "graphics.h"
 # include <mlx.h>
 # include <stdlib.h>
-
-int		abs_int(int num)
-{
-	if (num > 0)
-		return (num);
-	return (-num);
-}
-
-float	abs_float(float num)
-{
-	if (num > 0)
-		return (num);
-	return (-num);
-}
-
-int		ftoi(float num)
-{
-	float	a = abs_float(num);
-	if ((a - ft_floor(a)) > 0.5)
-		return (ft_ceil(num));
-	return (ft_floor(num));
-}
 
 void	ft_put_pixel(t_window *win, t_vector pixel, int color)
 {
@@ -116,7 +94,6 @@ int	key_release(int key, void *data)
 	return (0);
 }
 
-#include <math.h>
 
 t_vector	translate(t_vector pos)
 {
@@ -135,8 +112,8 @@ void move_player(t_window *win)
 	int speed = 6;
 	float angle_speed = 0.07;
 	t_player *player = win->player;
-	float cos_angle = cos(player->angle);
-	float sin_angle = sin(player->angle);
+	float cos_angle = ft_cos(player->angle);
+	float sin_angle = ft_sin(player->angle);
 
 	if (player->left_rotate)
 		player->angle -= angle_speed;
@@ -199,15 +176,15 @@ float fixed_dist(float x1, float y1, float x2, float y2, float p_angle)
 {
 	float delta_x = x2 - x1;
 	float delta_y = y2 - y1;
-	float angle = atan2(delta_y, delta_x) - p_angle;
-	float fix_dist = distance(delta_x, delta_y) * cos(angle);
+	float angle = ft_atan2(delta_y, delta_x) - p_angle;
+	float fix_dist = distance(delta_x, delta_y) * ft_cos(angle);
 	return fix_dist;
 }
 
 void	draw_line(t_window *win, t_vector start, int i)
 {
-	float cos_angle = cos(start.x);
-	float sin_angle = sin(start.x);
+	float cos_angle = ft_cos(start.x);
+	float sin_angle = ft_sin(start.x);
 	t_vector ray = win->player->pos;
 	ray.x += cos_angle;
 	ray.y += sin_angle;

@@ -10,7 +10,7 @@ QUELLE_DATEIEN = tester.c \
 				 datastructures/linkedlist.c datastructures/hashtable.c datastructures/stack.c \
 				 graphics/graphics.c \
 				 math/complex_arithmetic.c math/complex_compare.c math/quake_sqrt.c math/rotations.c \
-				 	math/rounding.c math/trig.c math/vector_arithmetic.c math/vector_scaling.c \
+				 	math/rounding.c math/trig.c math/vector_arithmetic.c math/vector_scaling.c math/ft_atan2.c\
 				parser/debug.c parser/free.c parser/line.c parser/read_file.c parser/ident.c parser/color.c \
 					parser/apply.c parser/map_build.c parser/map_check.c parser/parse.c
 

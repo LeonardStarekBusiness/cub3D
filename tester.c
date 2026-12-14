@@ -61,10 +61,7 @@ int main(int ac, char **av)
 	t_window win;
 	t_player player;
 	t_config cfg;
-	for (float x = -TWOPI; x < 3; x++)
-	{
-		printf("fo: %f   math.sin(): %f, ft_sin(): %f\n", x, sin(x), ft_sin(x));
-	}
+	 
 	if (ac != 2)
 		terminate("Usage: ./cub3D map.cub");
 	ft_bzero(&cfg, sizeof(cfg));
