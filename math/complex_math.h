@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:24:55 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/14 14:50:45 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 15:19:17 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@
 # define PIANDHALF 4.71238898038
 # define THREEHALFS 1.5F
 # define DEGTORAD 0.01745329251
-# define FASTMATH 0
+# define FASTMATH 1
 
 // The vector can be interpreted as a vector or complex number
 // depending on the operation.

@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/14 14:50:39 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 15:40:43 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,6 +26,14 @@ float	abs_float(float num)
 	if (num > 0)
 		return (num);
 	return (-num);
+}
+
+int		ftoi(float num)
+{
+	float	a = abs_float(num);
+	if ((a - ft_floor(a)) > 0.5)
+		return (ft_ceil(num));
+	return (ft_floor(num));
 }
 
 void	ft_put_pixel(t_window *win, t_vector pixel, int color)
@@ -183,7 +191,7 @@ void move_player(t_window *win)
 
 float distance(float x, float y)
 {
-	return sqrt(x * x + y * y);
+	return fast_sqrt(x * x + y * y);
 }
 
 
@@ -213,7 +221,7 @@ void	draw_line(t_window *win, t_vector start, int i)
 	if(!DEBUG)
 	{
 		float dist = fixed_dist(win->player->pos.x, win->player->pos.y, ray.x, ray.y, win->player->angle);
-		float height = ft_clamp(64 / dist, 0, 1) * (WIN_SIZE);
+		float height = ft_clamp(64 / abs_float(dist), 0, 1) * (WIN_SIZE);
 		int start_y = (WIN_SIZE - height) / 2;
 		int end = start_y + height;
 		for (int j = 0; j < start_y; j++)
@@ -234,11 +242,11 @@ void	draw_line(t_window *win, t_vector start, int i)
 int	draw_window(void *win)
 {
 	t_window	*window;
-	//t_vector	pos;
+	
 
 	window = (t_window *)win;
 	move_player(window);
-	//pos = window->player->pos;
+	t_vector pos = window->player->pos;
 	// draw player
 	for (int x = 0; x < WIN_SIZE; x++)
 	{
@@ -246,15 +254,16 @@ int	draw_window(void *win)
 		{
 			if (!DEBUG)
 				ft_put_pixel(win, (t_vector){x,y}, 0);
-			/*else
+			else
 			{
-				if (window->map[translate(window->cfg, ).y][translate(x)] == '1')
+				t_vector	posi = translate((t_vector){x,y});
+				if (window->map[(int)posi.y] && window->map[(int)posi.y][(int)posi.x] == '1')
 					ft_put_pixel(win, (t_vector){x,y}, RED);
 				else if (abs_float(pos.x - x) < 25 && abs_float(pos.y - y) < 25)
 					ft_put_pixel(win, (t_vector){x,y}, CYAN);
 				else
 					ft_put_pixel(win, (t_vector){x,y}, 0);
-			} */
+			}
 		}
 	}
 	float fov = PI / 3 / WIN_SIZE;
