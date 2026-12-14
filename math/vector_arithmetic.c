@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   complex_math.h                                     :+:      :+:    :+:   */
+/*   vector_arithmetic.c                                :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:24:55 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/13 14:24:57 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:51:11 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ t_vector	vec_abs(t_vector vector)
 // Zero: 90° / orthogonal angle.
 // Negative: Obtuse angle.
 // Calculated like a.x * b.x + a.y * b.y
-double	vec_dot(t_vector a, t_vector b)
+float	vec_dot(t_vector a, t_vector b)
 {
 	return (a.x * b.x + a.y * b.y);
 }

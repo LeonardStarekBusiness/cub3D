@@ -1,32 +1,32 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   clamp.c                                            :+:      :+:    :+:   */
+/*   rounding.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 19:26:06 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/13 19:26:08 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:51:05 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "limits.h"
 
-double	ft_min(double a, double b)
+float	ft_min(float a, float b)
 {
 	if (a < b)
 		return (a);
 	return (b);
 }
 
-double	ft_max(double a, double b)
+float	ft_max(float a, float b)
 {
 	if (a > b)
 		return (a);
 	return (b);
 }
 
-double	ft_clamp(double num, double min, double max)
+float	ft_clamp(float num, float min, float max)
 {
 	if (num < min)
 		return (min);
@@ -35,34 +35,34 @@ double	ft_clamp(double num, double min, double max)
 	return (num);
 }
 
-double	ft_floor(double num)
+float	ft_floor(float num)
 {
 	long long	n;
-	double		d;
+	float		d;
 
-	if (num >= (double)LLONG_MAX || num <= (double)LLONG_MIN || num != num)
+	if (num >= (float)LLONG_MAX || num <= (float)LLONG_MIN || num != num)
 	{
 		return (num);
 	}
 	n = (long long)num;
-	d = (double)n;
+	d = (float)n;
 	if (d == num || num >= 0)
 		return (d);
 	else
 		return (d - 1);
 }
 
-double	ft_ceil(double num)
+float	ft_ceil(float num)
 {
 	long long	n;
-	double		d;
+	float		d;
 
-	if (num >= (double)LLONG_MAX || num <= (double)LLONG_MIN || num != num)
+	if (num >= (float)LLONG_MAX || num <= (float)LLONG_MIN || num != num)
 	{
 		return (num);
 	}
 	n = (long long)num;
-	d = (double)n;
+	d = (float)n;
 	if (d == num || num >= 0)
 		return (d + 1);
 	else

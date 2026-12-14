@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 15:12:30 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 21:27:12 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 14:51:08 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 // Limits range, attempts to precompute fixed values,
 // then approximates taylor series.
-double	ft_sin(double x)
+float	ft_sin(float x)
 {
 	while (x > PI)
 		x -= TWOPI;
@@ -36,7 +36,7 @@ double	ft_sin(double x)
 
 // Limits range, attempts to precompute fixed values,
 // then approximates taylor series.
-double	ft_cos(double x)
+float	ft_cos(float x)
 {
 	while (x > PI)
 		x -= TWOPI;

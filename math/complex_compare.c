@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   complex_math_helpers.c                             :+:      :+:    :+:   */
+/*   complex_compare.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:44:05 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/13 14:44:06 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:50:55 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,7 @@ void	print_complex(t_complex num)
 	printf("<%f, %f>\n", num.real, num.i);
 }
 
-bool	is_eq_float(double num1, double num2)
+bool	is_eq_float(float num1, float num2)
 {
 	if (num1 == num2)
 		return (1);

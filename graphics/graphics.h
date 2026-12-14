@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 22:19:39 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 14:50:41 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@
 typedef struct	s_player
 {
 	t_vector	pos;
-	double		angle;
+	float		angle;
 
 	_Bool key_up;
 	_Bool key_down;

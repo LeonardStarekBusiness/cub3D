@@ -6,7 +6,7 @@
 /*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/12/17 17:55:01 by lstarek           #+#    #+#             */
-/*   Updated: 2026/12/12 22:30:28 by baal             ###   ########.fr       */
+/*   Updated: 2026/12/14 14:50:39 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,7 +21,7 @@ int		abs_int(int num)
 	return (-num);
 }
 
-double	abs_float(double num)
+float	abs_float(float num)
 {
 	if (num > 0)
 		return (num);
@@ -125,10 +125,10 @@ _Bool touch(t_vector pos, t_window *win)
 void move_player(t_window *win)
 {
 	int speed = 6;
-	double angle_speed = 0.07;
+	float angle_speed = 0.07;
 	t_player *player = win->player;
-	double cos_angle = cos(player->angle);
-	double sin_angle = sin(player->angle);
+	float cos_angle = cos(player->angle);
+	float sin_angle = sin(player->angle);
 
 	if (player->left_rotate)
 		player->angle -= angle_speed;
@@ -181,13 +181,13 @@ void move_player(t_window *win)
 	}
 }
 
-double distance(double x, double y)
+float distance(float x, float y)
 {
 	return sqrt(x * x + y * y);
 }
 
 
-float fixed_dist(float x1, float y1, float x2, float y2, double p_angle)
+float fixed_dist(float x1, float y1, float x2, float y2, float p_angle)
 {
 	float delta_x = x2 - x1;
 	float delta_y = y2 - y1;
@@ -198,8 +198,8 @@ float fixed_dist(float x1, float y1, float x2, float y2, double p_angle)
 
 void	draw_line(t_window *win, t_vector start, int i)
 {
-	double cos_angle = cos(start.x);
-	double sin_angle = sin(start.x);
+	float cos_angle = cos(start.x);
+	float sin_angle = sin(start.x);
 	t_vector ray = win->player->pos;
 	ray.x += cos_angle;
 	ray.y += sin_angle;
@@ -257,8 +257,8 @@ int	draw_window(void *win)
 			} */
 		}
 	}
-	double fov = PI / 3 / WIN_SIZE;
-	double startx = window->player->angle - PI / 6;
+	float fov = PI / 3 / WIN_SIZE;
+	float startx = window->player->angle - PI / 6;
 	int i = 0;
 	while (i < WIN_SIZE)
 	{

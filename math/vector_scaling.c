@@ -1,19 +1,19 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   complex_math.h                                     :+:      :+:    :+:   */
+/*   vector_scaling.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:24:55 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/13 14:24:57 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:51:37 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "complex_math.h"
 
 // Represents the length of a vector.
-double	vec_magnitude(t_vector vec)
+float	vec_magnitude(t_vector vec)
 {
 	return (fast_sqrt(vec.x * vec.x + vec.y * vec.y));
 }
@@ -21,7 +21,7 @@ double	vec_magnitude(t_vector vec)
 // Creates a vector of same orientation but magnitude 1
 t_vector	vec_normalize(t_vector vec)
 {
-	double	m;
+	float	m;
 
 	m = vec_magnitude(vec);
 	return ((t_vector){vec.x / m, vec.y / m});

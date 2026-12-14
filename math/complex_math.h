@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   complex_math.h                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: lstarek <lstarek@student.42vienna.com      +#+  +:+       +#+        */
+/*   By: baal <baal@student.42.fr>                  +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/09/13 14:24:55 by lstarek           #+#    #+#             */
-/*   Updated: 2026/09/13 14:24:57 by lstarek          ###   ########.fr       */
+/*   Updated: 2026/12/14 14:50:45 by baal             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,14 +29,14 @@
 // and u_vec2.complex for complex math operations.
 typedef struct s_complex
 {
-	double		real;
-	double		i;
+	float		real;
+	float		i;
 }				t_complex;
 
 typedef struct s_vector
 {
-	double		x;
-	double		y;
+	float		x;
+	float		y;
 }				t_vector;
 
 typedef union u_vec2
@@ -56,28 +56,28 @@ t_complex	c_add(t_complex num1, t_complex num2);
 t_vector	vec_add(t_vector num1, t_vector num2);
 t_vector	vec_abs(t_vector complex);
 t_vector	vec_sub(t_vector v1, t_vector v2);
-double		vec_dot(t_vector a, t_vector b);
-double		vec_magnitude(t_vector vec);
+float		vec_dot(t_vector a, t_vector b);
+float		vec_magnitude(t_vector vec);
 t_vector	vec_normalize(t_vector vec);
 
 // TRIG AND ROTATIONS
-double		ft_sin(double x);
-double		ft_cos(double x);
+float		ft_sin(float x);
+float		ft_cos(float x);
 t_complex	c_rotate(t_complex vec, float deg);
 
 // HELPERS
 void		print_complex(t_complex num);
-bool		is_eq_float(double num1, double num2);
+bool		is_eq_float(float num1, float num2);
 bool		is_eq_complex(t_complex num1, t_complex num2);
 
 // Square root
 float		fast_sqrt(float x);
 
 // ROUNDING
-double		ft_min(double a, double b);
-double		ft_max(double a, double b);
-double		ft_clamp(double num, double min, double max);
-double		ft_floor(double num);
-double		ft_ceil(double num);
+float		ft_min(float a, float b);
+float		ft_max(float a, float b);
+float		ft_clamp(float num, float min, float max);
+float		ft_floor(float num);
+float		ft_ceil(float num);
 
 #endif //COMPLEX_MATH_H
