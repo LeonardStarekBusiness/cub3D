@@ -217,7 +217,7 @@ void	draw_line(t_window *win, t_vector start, int i)
 		int start_y = (WIN_SIZE - height) / 2;
 		int end = start_y + height;
 		for (int j = 0; j < start_y; j++)
-			ft_put_pixel(win, (t_vector){i, j}, CYAN);
+			ft_put_pixel(win, (t_vector){i, j}, win->cfg->ceiling.packed);
 		while(start_y < end)
 		{
 			ft_put_pixel(win, (t_vector){i, start_y}, (int)ft_clamp((1 + (height / 2)), 1, 255));
@@ -225,7 +225,7 @@ void	draw_line(t_window *win, t_vector start, int i)
 		}
 		while (start_y < WIN_SIZE)
 		{
-			ft_put_pixel(win, (t_vector){i, start_y}, PURPLE);
+			ft_put_pixel(win, (t_vector){i, start_y}, win->cfg->floor.packed);
 			start_y++;
 		}
 	}
